@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MTX Circle — O destino final do investidor MTX Capital</title>
+<meta name="description" content="MTX Circle: a comunidade e o sistema de relacionamento da MTX Capital. Quatro níveis, acesso antecipado, inteligência exclusiva e eventos para investidores." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5100;
+    --orange-2: #FF8A3D;
+    --black: #0A0A0A;
+    --black-2: #111111;
+    --black-3: #1A1A1A;
+  }
+  html, body { font-family: 'Inter', sans-serif; color: #F5F3EE; background: var(--black); }
+  h1, h2, h3, h4 { font-family: 'DM Sans', sans-serif; letter-spacing: -0.02em; }
+  .text-orange { color: var(--orange); }
+  .cta {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-2) 100%);
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 12px 40px -12px rgba(255,81,0,.5), 0 0 0 1px rgba(255,255,255,.04) inset;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 20px 50px -10px rgba(255,81,0,.7), 0 0 0 1px rgba(255,255,255,.08) inset; }
+  .btn-ghost {
+    border:1px solid rgba(255,255,255,.18);
+    transition: background .2s ease, border-color .2s ease;
+    background: rgba(255,255,255,.03);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.07); border-color: rgba(255,81,0,.5); }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  .hero-h1 { font-size: clamp(56px, 9vw, 140px); line-height: .92; font-weight: 600; }
+  .section-h2 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.04; font-weight: 600; }
+  .num-big { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: clamp(48px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; }
+
+  .hero-bg {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 20%, rgba(255,81,0,.22), transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 90%, rgba(255,138,61,.10), transparent 60%),
+      var(--black);
+  }
+  .grid-overlay {
+    position: absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 80%);
+  }
+
+  .divider-orange {
+    height:1px; width:100%;
+    background: linear-gradient(90deg, transparent, rgba(255,81,0,.4), transparent);
+  }
+
+  .tier-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.03) 0%, rgba(255,255,255,.01) 100%);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    overflow: hidden;
+  }
+  .tier-card:hover { transform: translateY(-4px); border-color: rgba(255,81,0,.4); box-shadow: 0 30px 60px -25px rgba(255,81,0,.25); }
+  .tier-card.featured {
+    border-color: rgba(255,81,0,.5);
+    box-shadow:
+      0 30px 80px -25px rgba(255,81,0,.45),
+      0 0 0 1px rgba(255,81,0,.2) inset;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,81,0,.18), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  }
+  .tier-card.featured::before {
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 50% -20%, rgba(255,81,0,.3), transparent 60%);
+    pointer-events:none;
+  }
+  .tier-popular {
+    position: absolute; top: 14px; right: 14px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-2));
+    color: #fff; font-size: 11px; padding: 5px 12px; border-radius: 999px;
+    font-weight: 600; letter-spacing: .04em;
+    box-shadow: 0 8px 24px -6px rgba(255,81,0,.6);
+    z-index: 2;
+  }
+  .badge-tier {
+    border: 1.5px solid rgba(255,81,0,.3);
+    background: rgba(255,255,255,.025);
+    border-radius: 16px;
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .badge-tier:hover {
+    border-color: rgba(255,81,0,.7);
+    background: rgba(255,81,0,.06);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -18px rgba(255,81,0,.5);
+  }
+  .badge-tier-name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .badge-tier-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+    font-weight: 500;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    background: radial-gradient(circle at 30% 30%, rgba(255,81,0,.4), rgba(255,81,0,.05) 70%);
+    border: 1px solid rgba(255,81,0,.4);
+    color: var(--orange);
+    box-shadow: 0 0 30px -5px rgba(255,81,0,.4);
+    margin-bottom: 1.25rem;
+  }
+
+  details summary::-webkit-details-marker { display: none; }
+  details summary { list-style: none; cursor: pointer; }
+  details[open] .faq-icon { transform: rotate(45deg); color: var(--orange); }
+  .faq-icon { transition: transform .2s ease, color .2s ease; display: inline-block; font-size: 24px; line-height: 1; color: rgba(255,255,255,.5); }
+  .faq-item {
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .faq-item:hover { border-color: rgba(255,81,0,.3); background: rgba(255,255,255,.04); }
+  .faq-item[open] { border-color: rgba(255,81,0,.35); background: rgba(255,81,0,.04); }
+
+  .modal-bg { background: rgba(0,0,0,.85); backdrop-filter: blur(8px); }
+  input, textarea, select { font-family: 'Inter', sans-serif; }
+
+  .sobre-divider {
+    width: 4px;
+    background: linear-gradient(180deg, var(--orange), rgba(255,81,0,.1));
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(255,81,0,.4);
+  }
+
+  .field-dark {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    color: white;
+  }
+  .field-dark::placeholder { color: rgba(255,255,255,.4); }
+  .field-dark:focus { outline: none; border-color: var(--orange); background: rgba(255,255,255,.06); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- HERO -->
+<section class="hero-bg overflow-hidden">
+  <div class="grid-overlay"></div>
+  <div class="relative max-w-6xl mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-32">
+    <div class="flex items-center justify-between mb-16 md:mb-24">
+      <div class="font-bold tracking-tight text-lg" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">CAPITAL</span></div>
+      <a href="#form-final" class="text-sm font-medium text-neutral-300 hover:text-orange">Entrar →</a>
+    </div>
+
+    <h1 class="hero-h1 mb-8">
+      MTX <span class="text-orange">Circle</span>
+    </h1>
+    <p class="text-lg md:text-2xl text-neutral-300 leading-relaxed mb-10 max-w-3xl">
+      Entre para o Circle e acesse conteúdo, eventos e ofertas reservados aos membros.
+    </p>
+
+    <div class="flex flex-wrap gap-4 mb-20">
+      <a href="#niveis" class="btn-ghost text-white font-semibold px-7 py-3.5 rounded-full">Conhecer os níveis</a>
+      <a href="#form-final" class="cta text-white font-semibold px-7 py-3.5 rounded-full">Fazer cadastro</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="badge-tier">
+        <div class="badge-tier-name">Member</div>
+        <div class="badge-tier-sub">Entrada</div>
+      </div>
+      <div class="badge-tier">
+        <div class="badge-tier-name">Investor+</div>
+        <div class="badge-tier-sub">Evolução</div>
+      </div>
+      <div class="badge-tier">
+        <div class="badge-tier-name">Prime</div>
+        <div class="badge-tier-sub">Exclusividade</div>
+      </div>
+      <div class="badge-tier">
+        <div class="badge-tier-name">Black</div>
+        <div class="badge-tier-sub">Inner Circle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-orange"></div>
+
+<!-- MANIFESTO -->
+<section class="relative overflow-hidden">
+  <div class="absolute -left-32 top-1/3 w-96 h-96 rounded-full opacity-40" style="background: radial-gradient(circle, rgba(255,81,0,.2), transparent 70%); filter: blur(60px);"></div>
+  <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">O manifesto</span>
+    <h2 class="section-h2 mt-4 mb-8 max-w-4xl">Aqui dentro, investir vira relação.</h2>
+    <p class="text-lg text-neutral-300 max-w-3xl mb-16 leading-relaxed">
+      O Circle é o espaço onde a MTX Capital se aproxima de quem já escolheu caminhar junto. Acesso a conteúdo exclusivo, eventos presenciais, ofertas antecipadas e uma comunidade que pensa no investimento como um processo de longo prazo.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10 md:gap-12 max-w-5xl">
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Aprenda com quem estrutura.</h3>
+        <p class="text-neutral-400 leading-relaxed">Trilhas, relatórios e calls com o time que toma as decisões de dentro da MTX.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Esteja entre iguais.</h3>
+        <p class="text-neutral-400 leading-relaxed">Uma comunidade curada de gente que leva a sério o que investe.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Veja primeiro.</h3>
+        <p class="text-neutral-400 leading-relaxed">As ofertas chegam para os membros antes de abrir para o público.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Recompensa a longo prazo.</h3>
+        <p class="text-neutral-400 leading-relaxed">Quem fica mais, recebe mais. Benefícios crescem junto com o histórico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUATRO NÍVEIS -->
+<section id="niveis" class="relative overflow-hidden" style="background: var(--black-2);">
+  <div class="absolute right-0 top-0 w-[700px] h-[700px] rounded-full opacity-30" style="background: radial-gradient(circle, rgba(255,81,0,.18), transparent 70%); filter: blur(80px);"></div>
+  <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Quatro níveis</span>
+    <h2 class="section-h2 mt-4 mb-6 max-w-3xl">Cada nível amplia o acesso, a inteligência e a proximidade com a MTX</h2>
+    <p class="text-lg text-neutral-400 max-w-2xl mb-16">
+      Do cadastro gratuito ao Inner Circle por convite, o Circle acompanha a jornada do investidor e retribui o compromisso de longo prazo.
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="tier-card">
+        <div class="eyebrow text-neutral-500 mb-4">Nível 1</div>
+        <h3 class="text-2xl font-semibold mb-1">Member</h3>
+        <p class="text-xs text-neutral-500 mb-4">Cadastro + ativo na plataforma</p>
+        <div class="text-3xl font-semibold mb-1" style="font-family:'DM Sans',sans-serif;">Gratuito</div>
+        <p class="text-xs text-neutral-500 mb-6">porta de entrada</p>
+        <ul class="text-sm text-neutral-300 space-y-2 mb-8 flex-grow">
+          <li>· Conteúdo educativo</li>
+          <li>· Lives abertas</li>
+          <li>· Newsletter MTX Radar</li>
+          <li>· Trilhas básicas</li>
+        </ul>
+        <a href="#form-final" class="btn-ghost text-white font-semibold px-5 py-2.5 rounded-full text-sm text-center">Começar grátis</a>
+      </div>
+
+      <div class="tier-card">
+        <div class="eyebrow text-neutral-500 mb-4">Nível 2</div>
+        <h3 class="text-2xl font-semibold mb-1">Investor+</h3>
+        <p class="text-xs text-neutral-500 mb-4">1 aporte ou diagnóstico comprado</p>
+        <div class="text-3xl font-semibold mb-1" style="font-family:'DM Sans',sans-serif;">R$ 97<span class="text-base text-neutral-500">/mês</span></div>
+        <p class="text-xs text-neutral-500 mb-6">evolução do Member</p>
+        <ul class="text-sm text-neutral-300 space-y-2 mb-8 flex-grow">
+          <li>· Tudo do Member</li>
+          <li>· Sistema de pontos</li>
+          <li>· Relatórios técnicos</li>
+          <li>· Acesso antecipado 24h a ofertas</li>
+          <li>· Trilhas completas</li>
+          <li>· Calls mensais Q&A</li>
+        </ul>
+        <a href="#form-final" class="btn-ghost text-white font-semibold px-5 py-2.5 rounded-full text-sm text-center">Quero evoluir</a>
+      </div>
+
+      <div class="tier-card featured">
+        <span class="tier-popular">Popular</span>
+        <div class="eyebrow text-orange mb-4 relative">Nível 3</div>
+        <h3 class="text-2xl font-semibold mb-1 relative">Prime</h3>
+        <p class="text-xs text-neutral-400 mb-4 relative">2+ aportes ou R$ 100k+ investido</p>
+        <div class="text-3xl font-semibold mb-1 relative" style="font-family:'DM Sans',sans-serif;">R$ 297<span class="text-base text-neutral-400">/mês</span></div>
+        <p class="text-xs text-neutral-400 mb-6 relative">exclusividade institucional</p>
+        <ul class="text-sm text-neutral-200 space-y-2 mb-8 flex-grow relative">
+          <li>· Tudo do Investor+</li>
+          <li>· Eventos presenciais (4/ano)</li>
+          <li>· Calls mensais com CEO/analistas</li>
+          <li>· Ofertas restritas Prime</li>
+          <li>· Relatórios avançados e cartas trimestrais</li>
+          <li>· Networking curado</li>
+        </ul>
+        <a href="#form-final" class="cta text-white font-semibold px-5 py-2.5 rounded-full text-sm text-center relative">Quero ser Prime</a>
+      </div>
+
+      <div class="tier-card">
+        <div class="eyebrow text-neutral-500 mb-4">Nível 4</div>
+        <h3 class="text-2xl font-semibold mb-1">Black</h3>
+        <p class="text-xs text-neutral-500 mb-4">R$ 500k+ ou mentoria 10 em 5</p>
+        <div class="text-3xl font-semibold mb-1" style="font-family:'DM Sans',sans-serif;">Sob consulta</div>
+        <p class="text-xs text-neutral-500 mb-6">By invitation only</p>
+        <ul class="text-sm text-neutral-300 space-y-2 mb-8 flex-grow">
+          <li>· Tudo do Prime</li>
+          <li>· Assessoria direta com CEO</li>
+          <li>· Coinvestimentos seletos</li>
+          <li>· Experiências premium (tênis, jantares, visitas a ativos)</li>
+          <li>· Comitê de aprovação aberto</li>
+          <li>· Relatórios com visão interna MTX</li>
+        </ul>
+        <a href="#form-final" class="btn-ghost text-white font-semibold px-5 py-2.5 rounded-full text-sm text-center">Solicitar convite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A JORNADA POR DENTRO -->
+<section class="relative">
+  <div class="max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">A jornada por dentro</span>
+    <h2 class="section-h2 mt-4 mb-16 max-w-3xl">O que cada nível entrega na prática</h2>
+
+    <div class="space-y-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/5">
+        <div class="md:col-span-4">
+          <div class="text-3xl font-semibold mb-2" style="font-family:'DM Sans',sans-serif;">Member</div>
+          <div class="text-orange font-semibold mb-2">Gratuito</div>
+          <p class="text-sm text-neutral-400">A porta de entrada da jornada MTX</p>
+        </div>
+        <div class="md:col-span-8">
+          <h3 class="text-2xl font-semibold mb-4">A base da comunidade</h3>
+          <p class="text-neutral-300 leading-relaxed">Member é o ponto de partida de toda jornada no Circle. Qualquer pessoa cadastrada e ativa na plataforma MTX Capital tem acesso imediato ao conteúdo educativo, às lives abertas, à newsletter MTX Radar e às trilhas básicas de educação financeira e investimentos alternativos. O objetivo é consolidar repertório antes do primeiro aporte.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/5">
+        <div class="md:col-span-4">
+          <div class="text-3xl font-semibold mb-2" style="font-family:'DM Sans',sans-serif;">Investor+</div>
+          <div class="text-orange font-semibold mb-2">R$ 97/mês</div>
+          <p class="text-sm text-neutral-400">Após o primeiro aporte ou diagnóstico</p>
+        </div>
+        <div class="md:col-span-8">
+          <h3 class="text-2xl font-semibold mb-4">Ferramentas reais de investidor</h3>
+          <p class="text-neutral-300 leading-relaxed">Investor+ é para quem já deu o primeiro passo concreto na plataforma. Além de toda a camada Member, o membro passa a acessar relatórios técnicos aprofundados, participa do sistema de pontos, tem 24 horas de vantagem no acesso a novas ofertas e participa de calls mensais de perguntas e respostas com o time MTX.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/5">
+        <div class="md:col-span-4">
+          <div class="text-3xl font-semibold mb-2" style="font-family:'DM Sans',sans-serif;">Prime</div>
+          <div class="text-orange font-semibold mb-2">R$ 297/mês</div>
+          <p class="text-sm text-neutral-400">A partir de 2 aportes ou R$ 100k investido</p>
+        </div>
+        <div class="md:col-span-8">
+          <h3 class="text-2xl font-semibold mb-4">Exclusividade e relacionamento</h3>
+          <p class="text-neutral-300 leading-relaxed">Prime é o nível onde o relacionamento institucional começa. O membro participa de quatro eventos presenciais exclusivos ao longo do ano, tem calls diretas com o CEO e analistas, acessa ofertas restritas a este nível, recebe cartas trimestrais e relatórios avançados, além de ser inserido em uma rede curada de outros investidores Prime para networking qualificado.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <div class="text-3xl font-semibold mb-2" style="font-family:'DM Sans',sans-serif;">Black</div>
+          <div class="text-orange font-semibold mb-2">Sob consulta</div>
+          <p class="text-sm text-neutral-400">By invitation only</p>
+        </div>
+        <div class="md:col-span-8">
+          <h3 class="text-2xl font-semibold mb-4">O Inner Circle da MTX</h3>
+          <p class="text-neutral-300 leading-relaxed">Black é o nível mais próximo da mesa de decisão da MTX Capital. Reservado a investidores com mais de R$ 500 mil alocados ou participantes ativos da mentoria 10 em 5, oferece assessoria direta com o CEO, participação em coinvestimentos seletos, experiências premium (torneios, jantares, visitas a ativos), cadeira no comitê de aprovação aberto e relatórios com visão interna que não circula fora da companhia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="relative overflow-hidden" style="background: var(--black-2);">
+  <div class="absolute left-1/4 top-0 w-[500px] h-[500px] rounded-full opacity-25" style="background: radial-gradient(circle, rgba(255,81,0,.2), transparent 70%); filter: blur(70px);"></div>
+  <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Como funciona</span>
+    <h2 class="section-h2 mt-4 mb-6 max-w-3xl">Uma jornada que evolui com você</h2>
+    <p class="text-lg text-neutral-400 max-w-2xl mb-16">
+      Você entra gratuitamente e sobe de nível à medida que constrói histórico na plataforma.
+    </p>
+
+    <div class="grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="step-num">01</div>
+        <h3 class="text-xl font-semibold mb-3">Cadastro</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed">Crie sua conta na MTX Capital e ative seu perfil Member gratuitamente.</p>
+      </div>
+      <div>
+        <div class="step-num">02</div>
+        <h3 class="text-xl font-semibold mb-3">Primeiro aporte</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed">Ao realizar seu primeiro investimento, evolui para Investor+.</p>
+      </div>
+      <div>
+        <div class="step-num">03</div>
+        <h3 class="text-xl font-semibold mb-3">Consolidação</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed">Com histórico e volume relevante, você é promovido a Prime.</p>
+      </div>
+      <div>
+        <div class="step-num">04</div>
+        <h3 class="text-xl font-semibold mb-3">Inner Circle</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed">Quando atinge o patamar Black, recebe convite direto da MTX.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE A MTX CAPITAL -->
+<section class="relative overflow-hidden">
+  <div class="absolute right-1/4 -bottom-20 w-[600px] h-[600px] rounded-full opacity-20" style="background: radial-gradient(circle, rgba(255,81,0,.25), transparent 70%); filter: blur(80px);"></div>
+  <div class="relative max-w-4xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Quem somos</span>
+    <h2 class="section-h2 mt-4 mb-12">Sobre a MTX Capital</h2>
+    <div class="flex gap-8">
+      <div class="sobre-divider flex-shrink-0"></div>
+      <div class="space-y-6 text-lg text-neutral-300 leading-relaxed">
+        <p>A MTX Capital atua na estruturação e distribuição de ativos da economia real, conectando investidores a operações com lastro, previsibilidade e governança.</p>
+        <p>Nossa atuação vai além da intermediação: estruturamos operações desde a origem, analisando risco, definindo garantias e organizando a distribuição de forma eficiente.</p>
+        <p>Criamos acesso a ativos que antes estavam restritos, mantendo critérios técnicos, segurança jurídica e alinhamento com o investidor.</p>
+        <p>A próxima etapa é consolidar essa infraestrutura em escala, utilizando tecnologia para ampliar o acesso, reduzir fricções e transformar a forma como o capital se conecta com ativos produtivos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section class="relative" style="background: var(--black-2);">
+  <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+    <div class="grid md:grid-cols-3 gap-10 md:gap-6">
+      <div>
+        <div class="num-big text-orange mb-3" style="text-shadow: 0 0 40px rgba(255,81,0,.4);">+12 anos</div>
+        <p class="text-neutral-400">de mercado</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3" style="text-shadow: 0 0 40px rgba(255,81,0,.4);">+200M</div>
+        <p class="text-neutral-400">de receita gerada</p>
+      </div>
+      <div>
+        <div class="num-big text-orange mb-3" style="text-shadow: 0 0 40px rgba(255,81,0,.4);">+150 mil</div>
+        <p class="text-neutral-400">clientes e parceiros</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="relative">
+  <div class="max-w-4xl mx-auto px-6 py-24 md:py-32">
+    <span class="eyebrow text-orange">Perguntas frequentes</span>
+    <h2 class="section-h2 mt-4 mb-4">Dúvidas sobre o Circle</h2>
+    <p class="text-sm text-neutral-500 mb-12 italic">[conteúdo a validar com CEO]</p>
+
+    <div class="space-y-3">
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 1 — ex: Como funciona o sistema de upgrade entre níveis?]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 1 — a ser definida pelo CEO.]</p>
+      </details>
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 2 — ex: Posso cancelar a assinatura a qualquer momento?]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 2 — a ser definida pelo CEO.]</p>
+      </details>
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 3 — ex: Se eu resgatar investimentos, perco o nível?]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 3 — a ser definida pelo CEO.]</p>
+      </details>
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 4 — ex: Como recebo o convite para o Black?]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 4 — a ser definida pelo CEO.]</p>
+      </details>
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 5 — ex: Os eventos presenciais têm custo adicional?]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 5 — a ser definida pelo CEO.]</p>
+      </details>
+      <details class="faq-item p-6">
+        <summary class="flex justify-between items-center font-semibold text-base"><span>[Pergunta 6 — placeholder]</span><span class="faq-icon">+</span></summary>
+        <p class="text-neutral-400 mt-4 text-sm leading-relaxed">[Resposta 6 — a ser definida pelo CEO.]</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + FORM -->
+<section id="form-final" class="relative overflow-hidden" style="background: var(--black-2);">
+  <div class="absolute left-1/2 top-0 -translate-x-1/2 w-[800px] h-[400px] opacity-50" style="background: radial-gradient(ellipse, rgba(255,81,0,.25), transparent 70%); filter: blur(60px);"></div>
+  <div class="relative max-w-4xl mx-auto px-6 py-24 md:py-32">
+    <div class="text-center mb-12">
+      <span class="eyebrow text-orange">Entre para o Circle</span>
+      <h2 class="section-h2 mt-4 mb-6">Seu lugar já está reservado</h2>
+      <p class="text-lg text-neutral-400 max-w-2xl mx-auto">
+        Preencha seus dados e selecione o nível desejado. Nosso time entra em contato para conduzir sua ativação.
+      </p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); submitCircle();" class="rounded-2xl p-8 md:p-10 space-y-4 max-w-xl mx-auto" style="background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);">
+      <input type="text" required placeholder="Nome completo" class="field-dark w-full rounded-lg px-4 py-3" />
+      <input type="email" required placeholder="E-mail" class="field-dark w-full rounded-lg px-4 py-3" />
+      <input type="tel" placeholder="WhatsApp" class="field-dark w-full rounded-lg px-4 py-3" />
+      <div>
+        <label class="block text-sm font-medium mb-2 text-neutral-300">Qual nível te interessa?</label>
+        <select class="field-dark w-full rounded-lg px-4 py-3">
+          <option>Member — Gratuito</option>
+          <option>Investor+ — R$ 97/mês</option>
+          <option>Prime — R$ 297/mês</option>
+          <option>Black — Sob consulta</option>
+          <option>Quero descobrir meu nível ideal</option>
+        </select>
+      </div>
+      <button type="submit" class="cta text-white font-semibold w-full py-3.5 rounded-full">Enviar cadastro</button>
+      <p class="text-xs text-neutral-500 text-center">Seus dados são protegidos conforme a LGPD. Você pode cancelar seu vínculo a qualquer momento.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/5" style="background: var(--black);">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <div class="font-bold tracking-tight mb-4 text-lg" style="font-family:'DM Sans',sans-serif;">MTX <span class="text-orange">CIRCLE</span></div>
+        <p class="text-neutral-400 text-sm max-w-xs">O programa de membros da MTX Capital. Educação, acesso e relacionamento.</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Institucional</h4>
+        <ul class="space-y-2 text-sm text-neutral-400">
+          <li><a href="#" class="hover:text-orange">Política de Privacidade</a></li>
+          <li><a href="#" class="hover:text-orange">Termos de Uso</a></li>
+          <li><a href="#" class="hover:text-orange">LGPD</a></li>
+          <li><a href="#" class="hover:text-orange">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold mb-4">Aviso legal</h4>
+        <p class="text-xs text-neutral-500 leading-relaxed">O MTX Circle é um programa de relacionamento e conteúdo. A participação em qualquer nível não configura oferta, recomendação ou garantia de rentabilidade em investimentos. Consulte sempre a documentação oficial de cada oferta na plataforma MTX Capital.</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between text-xs text-neutral-600 gap-2">
+      <span>© 2026 MTX Capital. Todos os direitos reservados.</span>
+      <span>circle@mtxcapital.com.br</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div id="circle-success" class="fixed inset-0 hidden items-center justify-center modal-bg z-50 p-4">
+  <div class="rounded-2xl max-w-md w-full p-8 text-center" style="background: var(--black-2); border: 1px solid rgba(255,81,0,.3); box-shadow: 0 30px 80px -20px rgba(255,81,0,.3);">
+    <div class="text-orange text-5xl mb-4" style="text-shadow: 0 0 30px rgba(255,81,0,.6);">✓</div>
+    <h3 class="text-2xl font-semibold mb-3 text-white" style="font-family:'DM Sans',sans-serif;">Cadastro enviado.</h3>
+    <p class="text-neutral-400 mb-6">Nosso time entra em contato em breve.</p>
+    <button onclick="closeCircleSuccess()" class="cta text-white font-semibold px-8 py-3 rounded-full">Fechar</button>
+  </div>
+</div>
+
+<script>
+  function submitCircle(){
+    const m = document.getElementById('circle-success');
+    m.classList.remove('hidden'); m.classList.add('flex');
+  }
+  function closeCircleSuccess(){
+    const m = document.getElementById('circle-success');
+    m.classList.add('hidden'); m.classList.remove('flex');
+  }
+</script>
+</body>
+</html>
